@@ -1,0 +1,93 @@
+name: Samsung Galaxy S23 Ultra (SM-S918B) - One UI 9
+
+permissions:
+  contents: write
+  actions: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      lto:
+        description: LTO mode
+        required: true
+        type: choice
+        options:
+          - default
+          - thin
+          - full
+        default: default
+      ksun:
+        description: KernelSU-Next
+        required: false
+        type: boolean
+        default: true
+      susfs:
+        description: SUSFS
+        required: false
+        type: boolean
+        default: true
+      nomount:
+        description: NoMount
+        required: false
+        type: boolean
+        default: true
+      bbg:
+        description: BBG
+        required: false
+        type: boolean
+        default: true
+      unicodefix:
+        description: Unicode fix
+        required: false
+        type: boolean
+        default: true
+      droidspace:
+        description: Droidspaces
+        required: false
+        type: boolean
+        default: true
+      ntsync:
+        description: NTsync
+        required: false
+        type: boolean
+        default: true
+      bbrv3:
+        description: BBRv3
+        required: false
+        type: boolean
+        default: true
+      ipv6_nat:
+        description: IPv6 NAT and IP Set
+        required: false
+        type: boolean
+        default: true
+      optimization:
+        description: Optimization patches
+        required: false
+        type: boolean
+        default: true
+      ttl:
+        description: TTL support
+        required: false
+        type: boolean
+        default: true
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    secrets: inherit
+    with:
+      branch: SM-S918B-Oneui9
+      build_type: Bazel
+      susfs: ${{ inputs.susfs }}
+      bbg: ${{ inputs.bbg }}
+      unicodefix: ${{ inputs.unicodefix }}
+      nomount: ${{ inputs.nomount }}
+      ksun: ${{ inputs.ksun }}
+      droidspace: ${{ inputs.droidspace }}
+      ntsync: ${{ inputs.ntsync }}
+      bbrv3: ${{ inputs.bbrv3 }}
+      ipv6_nat: ${{ inputs.ipv6_nat }}
+      optimization: ${{ inputs.optimization }}
+      ttl: ${{ inputs.ttl }}
+      lto: ${{ inputs.lto }}
